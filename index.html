@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tre låneord förklarade: rak amortering, annuitetslån, blancolån</title>
+<style>
+  :root {
+    --blue: #3d9bdc;
+    --red: #e8554e;
+    --ink: #1f2a37;
+    --soft: #5b6775;
+    --paper: #fbfaf7;
+    --card: #ffffff;
+    --line: #e4e1d9;
+    --ok: #1e8e4a;
+    --no: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 24px 0 8px; }
+  h2 { font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 0 0 14px; }
+  .lead { color: var(--soft); font-size: 21px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 22px;
+    margin-top: 22px;
+  }
+  .step {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .blue { color: #1f6fa8; font-weight: 600; }
+  .red { color: #c23a33; font-weight: 600; }
+  .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .part { border-radius: 12px; padding: 14px 16px; color: #fff; }
+  .part b { display: block; font-size: 21px; }
+  .part span { font-size: 16px; }
+  .part.a { background: var(--blue); }
+  .part.r { background: var(--red); }
+  .rule {
+    background: #fff7dd;
+    border-left: 5px solid #f2b705;
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 16px 0 4px;
+  }
+  .chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 8px;
+    height: 300px;
+    padding: 0 6px;
+    border-bottom: 2px solid var(--ink);
+    margin-top: 18px;
+  }
+  .col { flex: 1; max-width: 90px; display: flex; flex-direction: column; align-items: center; }
+  .total { font-size: 16px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; }
+  .seg {
+    width: 100%;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .seg.r { background: var(--red); border-radius: 6px 6px 0 0; }
+  .seg.a { background: var(--blue); border-top: 2px solid #fff; }
+  .years { display: flex; justify-content: space-around; gap: 8px; padding: 6px 6px 0; }
+  .years div { flex: 1; max-width: 90px; text-align: center; font-size: 15px; color: var(--soft); }
+  .years small { display: block; font-size: 13px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 16px; margin-top: 14px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .sum {
+    margin-top: 16px;
+    background: #f3f1ea;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 18px;
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .box { border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .box h3 { margin: 0 0 6px; font-size: 20px; }
+  .box p { font-size: 17px; margin: 0 0 6px; }
+  .big { font-size: 40px; line-height: 1; margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 17px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 15px; color: var(--soft); font-weight: 600; }
+  .q { margin-top: 18px; }
+  .q p { font-weight: 600; margin-bottom: 8px; }
+  .q button {
+    font: inherit;
+    font-size: 17px;
+    margin: 0 8px 8px 0;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .q button:hover { border-color: var(--ink); }
+  .q button.right { background: #e3f5ea; border-color: var(--ok); }
+  .q button.wrong { background: #fbe6e3; border-color: var(--no); }
+  .fb { min-height: 28px; font-size: 17px; }
+  .solve { padding-left: 24px; margin: 16px 0; }
+  .solve li { margin-bottom: 14px; }
+  .calc {
+    display: inline-block;
+    background: #f3f1ea;
+    border-radius: 8px;
+    padding: 4px 12px;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .split { display: flex; border-radius: 10px; overflow: hidden; margin: 8px 0 4px; }
+  .split div { color: #fff; font-size: 16px; font-weight: 600; text-align: center; padding: 12px 4px; line-height: 1.35; }
+  .split .r { background: var(--red); }
+  .split .a { background: var(--blue); border-left: 2px solid #fff; }
+  footer { text-align: center; color: var(--soft); font-size: 15px; margin-top: 28px; }
+  @media (max-width: 560px) {
+    body { font-size: 18px; }
+    h1 { font-size: 28px; }
+    .parts, .two { grid-template-columns: 1fr; }
+    .total { font-size: 13px; }
+    .chart { height: 280px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Tre låneord, ett enkelt exempel</h1>
+<p class="lead">Rak amortering, annuitetslån och blancolån, förklarat steg för steg.</p>
+
+<section>
+  <span class="step">STEG 1</span>
+  <h2>Berättelsen: du lånar 1 000 kr</h2>
+  <p>Du vill köpa en cykel som kostar 1 000 kr. Banken lånar ut pengarna. Du lovar att betala tillbaka på <b>5 år</b>, en gång om året.</p>
+  <p>Varje betalning har <b>två delar</b>:</p>
+  <div class="parts">
+    <div class="part a"><b>Amortering</b><span>Du betalar tillbaka pengarna du lånade. Då blir din skuld mindre.</span></div>
+    <div class="part r"><b>Ränta</b><span>Bankens avgift för att låna ut. Den gör inte din skuld mindre.</span></div>
+  </div>
+  <div class="rule"><b>Den enda regeln du behöver komma ihåg:</b> räntan är 10 % av det du <u>fortfarande är skyldig</u>. Ju mindre skuld, desto mindre ränta.</div>
+</section>
+
+<section>
+  <span class="step">STEG 2</span>
+  <h2>Lån med rak amortering</h2>
+  <p>Du betalar <span class="blue">lika stor amortering varje år</span>: 1 000 kr ÷ 5 år = <b>200 kr</b>.</p>
+  <p>Skulden minskar varje år, så <span class="red">räntan minskar</span> också. Hela betalningen blir mindre och mindre.</p>
+  <div class="chart" id="chartRak"></div>
+  <div class="years" id="yearsRak"></div>
+  <div class="legend">
+    <span><i style="background:var(--red)"></i>Ränta</span>
+    <span><i style="background:var(--blue)"></i>Amortering</span>
+  </div>
+  <div class="sum" id="sumRak"></div>
+</section>
+
+<section>
+  <span class="step">STEG 3</span>
+  <h2>Annuitetslån</h2>
+  <p>Här betalar du <b>lika mycket totalt varje år</b>: <b id="annPay"></b>. Då är det lätt att planera.</p>
+  <p>I början är en stor del av betalningen <span class="red">ränta</span>. Senare minskar räntan, så en större del blir <span class="blue">amortering</span>.</p>
+  <div class="chart" id="chartAnn"></div>
+  <div class="years" id="yearsAnn"></div>
+  <div class="legend">
+    <span><i style="background:var(--red)"></i>Ränta</span>
+    <span><i style="background:var(--blue)"></i>Amortering</span>
+  </div>
+  <div class="sum" id="sumAnn"></div>
+</section>
+
+<section>
+  <span class="step">STEG 4</span>
+  <h2>Vilket är bäst?</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Rak amortering</h3>
+      <p>Betalningarna börjar högt och minskar.</p>
+      <p>Ränta totalt: <b id="cmpRak"></b></p>
+      <p>👍 Billigare totalt</p>
+      <p>👎 Tyngst det första året</p>
+    </div>
+    <div class="box">
+      <h3>Annuitetslån</h3>
+      <p>Betalningarna är alltid lika stora.</p>
+      <p>Ränta totalt: <b id="cmpAnn"></b></p>
+      <p>👍 Lätt att planera</p>
+      <p>👎 Kostar lite mer</p>
+    </div>
+  </div>
+  <p style="margin-top:16px"><b>Varför kostar annuitetslånet mer?</b> Du betalar av skulden långsammare i början. Du är skyldig mer pengar under längre tid, så banken tar mer ränta.</p>
+</section>
+
+<section>
+  <span class="step">STEG 5</span>
+  <h2>Blancolån</h2>
+  <p>Det här ordet svarar på en <b>annan fråga</b>. Det handlar inte om hur du betalar tillbaka. Det handlar om vad banken kan ta om du <u>inte</u> betalar.</p>
+  <div class="two">
+    <div class="box">
+      <div class="big">🏠🔒</div>
+      <h3>Lån med säkerhet</h3>
+      <p>Du lovar bort något värdefullt, till exempel ett hus. Om du inte betalar kan banken ta det.</p>
+      <p>Tryggt för banken → <b>låg ränta</b>.</p>
+    </div>
+    <div class="box">
+      <div class="big">🤝</div>
+      <h3>Blancolån</h3>
+      <p>Du lovar inte bort någonting. Banken har bara ditt ord.</p>
+      <p>Riskabelt för banken → <b>högre ränta</b>.</p>
+    </div>
+  </div>
+  <p style="margin-top:16px">Ditt cykellån på 1 000 kr är ett <b>blancolån</b>, eftersom banken inte har något hus eller någon bil att ta. Du kan ändå betala tillbaka det med rak amortering eller som ett annuitetslån.</p>
+</section>
+
+<section>
+  <span class="step">STEG 6</span>
+  <h2>Sammanfattning</h2>
+  <table>
+    <tr><th>Ord</th><th>Vad det betyder</th><th>Så känner du igen det</th></tr>
+    <tr><td><b>Amortering</b></td><td>Att betala tillbaka de lånade pengarna</td><td>Skulden blir mindre</td></tr>
+    <tr><td><b>Ränta</b></td><td>Bankens avgift</td><td>En viss procent av det du är skyldig</td></tr>
+    <tr><td><b>Rak amortering</b></td><td>Lika stor amortering varje gång</td><td>Hela betalningen minskar</td></tr>
+    <tr><td><b>Annuitetslån</b></td><td>Lika stor betalning varje gång</td><td>Hela betalningen är konstant</td></tr>
+    <tr><td><b>Blancolån</b></td><td>Ett lån utan säkerhet</td><td>Inget bortlovat, högre ränta</td></tr>
+  </table>
+</section>
+
+<section>
+  <span class="step">STEG 7</span>
+  <h2>En riktig provuppgift: Lånebankens reklam</h2>
+  <p>I ett reklamblad från <b>Lånebanken</b> står det: <i>"Vi kräver varken kontantinsats eller säkerhet."</i></p>
+  <table>
+    <tr><th>Lånebelopp</th><th>Räntesats</th><th>Återbetalning (10 år)</th></tr>
+    <tr><td>100 000 kr</td><td>6,85 % per år</td><td>1 121 kr/mån</td></tr>
+  </table>
+  <p style="margin-top:16px">Renée lånar 100 000 kr med återbetalning under 10 år. <b>Fråga: hur stor andel av den första månadens återbetalning är räntekostnad?</b></p>
+
+  <div class="rule"><b>Börja med att känna igen orden.</b> Ingen säkerhet → det är ett <b>blancolån</b>. Lika stor betalning varje månad → det är ett <b>annuitetslån</b>.</div>
+
+  <ol class="solve">
+    <li><b>Ränta för ett år.</b> Den första månaden är Renée skyldig hela beloppet: 100 000 kr.<br>
+      <span class="calc">6,85 % av 100 000 kr = 0,0685 × 100 000 = 6 850 kr</span></li>
+    <li><b>Ränta för en månad.</b> Ett år har 12 månader.<br>
+      <span class="calc">6 850 kr ÷ 12 ≈ 571 kr</span></li>
+    <li><b>Andel av betalningen.</b> Dela räntan med hela betalningen.<br>
+      <span class="calc">571 ÷ 1 121 ≈ 0,51 = 51 %</span></li>
+  </ol>
+
+  <p><b>Den första betalningen på 1 121 kr ser ut så här:</b></p>
+  <div class="split">
+    <div class="r" style="width:51%">Ränta 571 kr<br>51 %</div>
+    <div class="a" style="width:49%">Amortering 550 kr<br>49 %</div>
+  </div>
+
+  <div class="sum"><b>Svar:</b> ungefär <b>51 %</b>, alltså lite mer än hälften av den första betalningen är ränta.</div>
+  <p style="margin-top:14px">Det är precis som i steg 3: i ett annuitetslån är de första betalningarna mest ränta. Senare krymper den röda delen och den blå växer.</p>
+</section>
+
+<section>
+  <span class="step">STEG 8</span>
+  <h2>Testa dig själv</h2>
+
+  <div class="q" data-answer="1" data-why="Med rak amortering är amorteringen lika stor varje gång. Bara räntan ändras.">
+    <p>1. Vad är lika stort varje år i ett lån med rak amortering?</p>
+    <button>Räntan</button><button>Amorteringen</button><button>Hela betalningen</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q" data-answer="2" data-why="Ett annuitetslån har lika stor betalning varje gång.">
+    <p>2. Du betalar exakt 264 kr varje år. Vilket lån är det?</p>
+    <button>Rak amortering</button><button>Blancolån</button><button>Annuitetslån</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q" data-answer="0" data-why="Utan säkerhet tar banken en större risk, och därför tar den mer betalt.">
+    <p>3. Varför har ett blancolån högre ränta?</p>
+    <button>Banken har inget att ta om du inte betalar</button><button>Det är alltid ett större lån</button><button>Det tar längre tid att betala</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q" data-answer="1" data-why="Räntan är 10 % av det du är skyldig: 10 % av 600 kr är 60 kr.">
+    <p>4. Du är skyldig 600 kr och räntan är 10 %. Hur mycket ränta betalar du i år?</p>
+    <button>100 kr</button><button>60 kr</button><button>200 kr</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<footer>Steg 1 till 6 använder ett förenklat exempel: 1 000 kr, 5 årliga betalningar och 10 % ränta per år. Riktiga lån, som det i steg 7, betalas oftast varje månad.</footer>
+
+</main>
+<script>
+  var LOAN = 1000, YEARS = 5, RATE = 0.10, PX = 0.85;
+  var kr = function (v) { return Math.round(v).toLocaleString('sv-SE') + ' kr'; };
+
+  function plan(fixedPayment) {
+    var debt = LOAN, rows = [];
+    for (var y = 1; y <= YEARS; y++) {
+      var interest = debt * RATE;
+      var amort = fixedPayment ? fixedPayment - interest : LOAN / YEARS;
+      debt -= amort;
+      rows.push({ year: y, amort: amort, interest: interest, debt: Math.abs(debt) < 0.5 ? 0 : debt });
+    }
+    return rows;
+  }
+
+  function draw(chartId, yearsId, rows) {
+    var chart = '', years = '';
+    rows.forEach(function (r) {
+      var hi = Math.round(r.interest * PX), ha = Math.round(r.amort * PX);
+      chart += '<div class="col">' +
+        '<div class="total">' + kr(r.amort + r.interest) + '</div>' +
+        '<div class="seg r" style="height:' + hi + 'px">' + (hi >= 17 ? Math.round(r.interest) : '') + '</div>' +
+        '<div class="seg a" style="height:' + ha + 'px">' + Math.round(r.amort) + '</div>' +
+        '</div>';
+      years += '<div>År ' + r.year + '<small>skuld kvar ' + kr(r.debt) + '</small></div>';
+    });
+    document.getElementById(chartId).innerHTML = chart;
+    document.getElementById(yearsId).innerHTML = years;
+  }
+
+  var totalInterest = function (rows) { return rows.reduce(function (s, r) { return s + r.interest; }, 0); };
+
+  var annuity = LOAN * RATE / (1 - Math.pow(1 + RATE, -YEARS));
+  var rak = plan(null), ann = plan(annuity);
+
+  draw('chartRak', 'yearsRak', rak);
+  draw('chartAnn', 'yearsAnn', ann);
+
+  document.getElementById('annPay').textContent = 'ungefär ' + kr(annuity);
+  document.getElementById('sumRak').innerHTML = 'Du betalar tillbaka <b>' + kr(LOAN) + '</b> plus <b>' + kr(totalInterest(rak)) + '</b> i ränta.';
+  document.getElementById('sumAnn').innerHTML = 'Du betalar tillbaka <b>' + kr(LOAN) + '</b> plus ungefär <b>' + kr(totalInterest(ann)) + '</b> i ränta.';
+  document.getElementById('cmpRak').textContent = kr(totalInterest(rak));
+  document.getElementById('cmpAnn').textContent = 'ungefär ' + kr(totalInterest(ann));
+
+  document.querySelectorAll('.q').forEach(function (q) {
+    var buttons = q.querySelectorAll('button'), fb = q.querySelector('.fb');
+    var answer = Number(q.dataset.answer);
+    buttons.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        buttons.forEach(function (x) { x.classList.remove('right', 'wrong'); });
+        if (i === answer) {
+          b.classList.add('right');
+          fb.textContent = '✅ Rätt! ' + q.dataset.why;
+        } else {
+          b.classList.add('wrong');
+          fb.textContent = '❌ Inte riktigt. Försök igen!';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
